@@ -1,13 +1,14 @@
 // Task 7.7.1: statistics functions
 fun median(list:List<Float>): Float{
     require(list.size > 0) { "List must not be empty" }
-    if (list.size % 2 == 0){
-        val first_element = list[(list.size/2) - 1]
-        val second_element = list[list.size/2]
+    val sortedList = list.sorted()
+    if (sortedList.size % 2 == 0){
+        val first_element = sortedList[(sortedList.size/2) - 1]
+        val second_element = sortedList[sortedList.size/2]
         return (first_element + second_element) / 2
     }
     else{
-        return list[(list.size/2).toInt()]
+        return sortedList[(sortedList.size/2).toInt()]
     }
 
 }

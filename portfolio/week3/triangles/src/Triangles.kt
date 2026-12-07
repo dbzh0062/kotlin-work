@@ -8,6 +8,10 @@ typealias Triangle = Triple<Double,Double,Double>
 // Add isValidTriangle() and triangleArea() functions here
 fun isValidTriangle(sides:Triangle): Boolean {
 
+    if (sides.first <= 0 || sides.second <= 0 || sides.third <= 0){
+        return false
+    }
+
     if(sides.first >= (sides.second + sides.third)){
         return false
     }
